@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Výsledky žáků – Zaječí zahrada (Z)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        min-height: 100vh;
+        overflow-y: auto;
+        background: #162a1d;
+      }
+
+      .results-wrap {
+        position: relative;
+        z-index: 5;
+        max-width: 1460px;
+        margin: 20px auto 40px;
+        padding: 0 12px;
+      }
+
+      .results-card {
+        background: rgba(250, 253, 248, 0.97);
+        border: 3px solid #52b788;
+        border-radius: 24px;
+        padding: 20px 22px;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      }
+
+      .results-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-bottom: 14px;
+        border-bottom: 2px dashed #52b788;
+        margin-bottom: 16px;
+      }
+
+      .results-title-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .search-bar-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .search-bar-row input,
+      .search-bar-row select {
+        padding: 9px 13px;
+        border-radius: 12px;
+        border: 2px solid #2d6a4f;
+        font-family: "Nunito", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        background: #ffffff;
+        color: #1b4332;
+      }
+
+      .search-bar-row input {
+        min-width: 220px;
+        text-transform: uppercase;
+      }
+
+      .summary-pills {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .sum-pill {
+        background: #fef3c7;
+        border: 2px solid #f59e0b;
+        color: #78350f;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+
+      .sum-pill.gold {
+        background: #dcfce7;
+        border-color: #22c55e;
+        color: #14532d;
+      }
+
+      /* Ohraničená výška: posuvníky jsou vždy ihned pod oknem tabulky */
+      .table-scroll {
+        width: 100%;
+        max-height: 68vh;
+        overflow: auto;
+        border-radius: 16px;
+        border: 2px solid #52b788;
+        background: #ffffff;
+      }
+
+      table.results-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        text-align: left;
+      }
+
+      /* Pevné záhlaví při posouvání dolů */
+      table.results-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #1b4332;
+        color: #f0fdf4;
+        font-family: "Rubik", sans-serif;
+        font-weight: 700;
+        padding: 9px 7px;
+        white-space: nowrap;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      }
+
+      table.results-table td {
+        padding: 8px 7px;
+        border-bottom: 1px solid #d8f3dc;
+        vertical-align: top;
+      }
+
+      table.results-table tr:nth-child(even) td {
+        background: #f0fdf4;
+      }
+
+      table.results-table tr:hover td {
+        background: #fef9c3;
+      }
+
+      .col-num {
+        text-align: center;
+        width: 28px;
+      }
+
+      .badge-mode {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        background: #e0f2fe;
+        color: #075985;
+        white-space: nowrap;
+      }
+
+      .badge-mode.easy {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .badge-mode.trainer {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .err-zero {
+        color: #15803d;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .err-some {
+        color: #b91c1c;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .details-cell {
+        min-width: 180px;
+        max-width: 340px;
+        font-size: 0.82rem;
+        color: #374151;
+        line-height: 1.32;
+        word-break: break-word;
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        .table-scroll {
+          max-height: none;
+          overflow: visible;
+        }
+        .results-card {
+          box-shadow: none;
+          border: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="station-bg"
+      style="background-image: url(&quot;images/mapa-zahrady.jpg&quot;)"
+    ></div>
+
+    <main class="results-wrap">
+      <div class="results-card">
+        <div class="results-header">
+          <div class="results-title-box">
+            <img
+              src="images/zajic-pruvodce.png"
+              alt="Zajíc Zdeněk"
+              class="intro-avatar"
+              style="width: 58px; height: 58px; margin: 0"
+              onerror="this.style.display = 'none'"
+            />
+            <div>
+              <div class="intro-badge" style="margin-bottom: 4px">
+                📊 Přehled pro paní učitelku
+              </div>
+              <h1 style="font-size: 1.45rem; margin: 0">
+                Výsledky žáků – Vyjmenovaná slova po Z
+              </h1>
+            </div>
+          </div>
+
+          <div
+            class="no-print"
+            style="display: flex; gap: 8px; flex-wrap: wrap"
+          >
+            <button class="btn-wood btn-small" onclick="window.print()">
+              🖨️ Vytisknout přehled
+            </button>
+            <button
+              class="btn-primary btn-small"
+              onclick="window.location.href = 'index.html'"
+            >
+              🏡 Zpět do hry
+            </button>
+          </div>
+        </div>
+
+        <!-- OVLÁDACÍ LIŠTA PRO FILTROVÁNÍ -->
+        <div class="search-bar-row no-print">
+          <input
+            type="text"
+            id="filter-code"
+            placeholder="🔑 Zadej přístupový kód..."
+            maxlength="20"
+          />
+          <button class="btn-primary" onclick="loadResultsByCode()">
+            🔍 Načíst výsledky kódu
+          </button>
+          <select id="filter-mode" onchange="renderFilteredTable()">
+            <option value="ALL">
+              Všechny režimy (4. tř. + 3. tř. + Trenažér)
+            </option>
+            <option value="4. třída">🐰 Úniková hra (4. třída)</option>
+            <option value="3. třída">🌿 Úniková hra (3. třída)</option>
+            <option value="Trenažér">🎯 Trenažér</option>
+          </select>
+        </div>
+
+        <div
+          id="status-msg"
+          class="feedback-box hidden"
+          style="margin-bottom: 14px"
+        ></div>
+
+        <!-- SOUHRNNÉ STATISTIKY -->
+        <div id="summary-pills" class="summary-pills hidden"></div>
+
+        <!-- TABULKA VÝSLEDKŮ -->
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Datum a čas</th>
+                <th>Kód</th>
+                <th>Jméno žáka</th>
+                <th>Režim</th>
+                <th>Čas</th>
+                <th class="col-num">Chyby</th>
+                <th class="col-num" title="1. Bylinková zahrada">1.</th>
+                <th class="col-num" title="2. Zdeňkova spižírna">2.</th>
+                <th class="col-num" title="3. Zelené bludiště">3.</th>
+                <th class="col-num" title="4. Zdeňkův svitek">4.</th>
+                <th class="col-num" title="5. Zaječí trezor">5.</th>
+                <th>Nápověda</th>
+                <th>Detail chyb / skóre</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr>
+                <td
+                  colspan="13"
+                  style="text-align: center; padding: 24px; color: #4b5563"
+                >
+                  Zadej přístupový kód své třídy nahoře a klikni na
+                  <strong>Načíst výsledky kódu</strong>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ⬅ URL adresa Google Apps Scriptu (stejná jako v trenazer-z.js a game.js)
+      const GOOGLE_SHEET_URL =
+        "https://script.google.com/macros/s/AKfycbzMKhoRrG9LMfGHhvWz3QQT9Jxn4JF23OxQ7LYpBRuRMNpo7KoTQTJRhBLgZnupBc3u/exec";
+      let allLoadedRows = [];
+
+      function showStatus(text, isErr = false) {
+        const el = document.getElementById("status-msg");
+        el.textContent = text;
+        el.className = "feedback-box " + (isErr ? "err" : "ok");
+        el.classList.remove("hidden");
+      }
+
+      /* Oprava času, pokud ho Google Tabulka uložila jako datum roku 1899 */
+      function formatDuration(val) {
+        if (!val) return "-";
+        let str = String(val).trim();
+        if (str.startsWith("'")) str = str.slice(1);
+
+        if (str.includes("1899") || str.includes("T")) {
+          const d = new Date(str);
+          if (!isNaN(d.getTime())) {
+            const mins = d.getHours();
+            const secs = String(d.getMinutes()).padStart(2, "0");
+            return `${mins}:${secs}`;
+          }
+        }
+        return str;
+      }
+
+      /* Zkrácení popisku režimu, aby tabulka nebyla zbytečně široká */
+      function formatModeLabel(modeStr) {
+        return modeStr.replace("Úniková hra (", "").replace(")", "");
+      }
+
+      async function fetchFromScript(queryParams) {
+        if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("SEM_VLOZ")) {
+          showStatus(
+            "V souboru vysledky-z.html chybí doplněná URL Google Apps Scriptu.",
+            true,
+          );
+          return;
+        }
+
+        const tbody = document.getElementById("results-tbody");
+        tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:24px;">Načítám výsledky z tabulky... ⏳</td></tr>`;
+        document.getElementById("status-msg").classList.add("hidden");
+
+        try {
+          const res = await fetch(`${GOOGLE_SHEET_URL}?${queryParams}`);
+          const data = await res.json();
+          allLoadedRows = Array.isArray(data.results)
+            ? data.results.reverse()
+            : [];
+          renderFilteredTable();
+        } catch (err) {
+          showStatus(
+            "Nepodařilo se načíst data z Google Tabulky. Zkontroluj připojení nebo nasazení skriptu.",
+            true,
+          );
+          tbody.innerHTML = "";
+        }
+      }
+
+      function loadResultsByCode() {
+        const code = document
+          .getElementById("filter-code")
+          .value.trim()
+          .toUpperCase();
+        if (!code) {
+          showStatus("Zadej prosím přístupový kód třídy.", true);
+          return;
+        }
+        fetchFromScript(`code=${encodeURIComponent(code)}`);
+      }
+
+      function loadAllResults() {
+        document.getElementById("filter-code").value = "";
+        fetchFromScript("action=results");
+      }
+
+      function renderFilteredTable() {
+        const modeFilter = document.getElementById("filter-mode").value;
+        const tbody = document.getElementById("results-tbody");
+        const pillsEl = document.getElementById("summary-pills");
+
+        const filtered = allLoadedRows.filter((row) => {
+          if (modeFilter === "ALL") return true;
+          return String(row.mode || "").includes(modeFilter);
+        });
+
+        if (filtered.length === 0) {
+          pillsEl.classList.add("hidden");
+          tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:24px;color:#4b5563;">Pro zadaný filtr nebyly zatím nalezeny žádné záznamy.</td></tr>`;
+          return;
+        }
+
+        const totalPlayers = filtered.length;
+        const zeroMistakes = filtered.filter(
+          (r) => Number(r.totalMistakes) === 0,
+        ).length;
+        const avgMistakes = (
+          filtered.reduce((acc, r) => acc + (Number(r.totalMistakes) || 0), 0) /
+          totalPlayers
+        ).toFixed(1);
+
+        pillsEl.innerHTML = `
+          <span class="sum-pill">👧👦 Celkem záznamů: ${totalPlayers}</span>
+          <span class="sum-pill gold">🌟 Bez jediné chyby: ${zeroMistakes}×</span>
+          <span class="sum-pill">📉 Průměr chyb: ${avgMistakes}</span>
+        `;
+        pillsEl.classList.remove("hidden");
+
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const errNum = Number(r.totalMistakes) || 0;
+            const modeStr = String(r.mode || "4. třída");
+            let modeCls = "badge-mode";
+            if (modeStr.includes("3. třída")) modeCls += " easy";
+            if (modeStr.includes("Trenažér")) modeCls += " trainer";
+
+            const cleanTime = formatDuration(r.time);
+            const shortMode = formatModeLabel(modeStr);
+
+            return `
+              <tr>
+                <td style="white-space:nowrap;">${escapeHtml(r.date || "")}</td>
+                <td><strong>${escapeHtml(r.code || "")}</strong></td>
+                <td><strong>${escapeHtml(r.name || "")}</strong></td>
+                <td><span class="${modeCls}" title="${escapeHtml(modeStr)}">${escapeHtml(shortMode)}</span></td>
+                <td style="white-space:nowrap;">${escapeHtml(cleanTime)}</td>
+                <td class="${errNum === 0 ? "err-zero" : "err-some"}">${errNum}</td>
+                <td class="col-num">${r.m1 ?? 0}</td>
+                <td class="col-num">${r.m2 ?? 0}</td>
+                <td class="col-num">${r.m3 ?? 0}</td>
+                <td class="col-num">${r.m4 ?? 0}</td>
+                <td class="col-num">${r.m5 ?? 0}</td>
+                <td style="white-space:nowrap;">${escapeHtml(r.hints || "0×")}</td>
+                <td class="details-cell">${escapeHtml(r.details || "Bez chyb")}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const urlCode = params.get("code");
+        if (urlCode) {
+          document.getElementById("filter-code").value = urlCode.toUpperCase();
+          loadResultsByCode();
+          return;
+        }
+
+        const saved = sessionStorage.getItem("vydra_v_auth");
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.classCode) {
+              document.getElementById("filter-code").value = parsed.classCode;
+              loadResultsByCode();
+            }
+          } catch (_) {}
+        }
+
+        document
+          .getElementById("filter-code")
+          .addEventListener("keydown", (e) => {
+            if (e.key === "Enter") loadResultsByCode();
+          });
+      });
+    </script>
+  </body>
+</html>
