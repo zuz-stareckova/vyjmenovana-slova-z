@@ -506,7 +506,7 @@ const BANK = {
     },
     {
       level: "easy",
-      tokens: ["Na", "horách", "je", "zymské", "počasí."],
+      tokens: ["Na", "horách", "je", "zymní", "počasí."],
       errIdx: 3,
       fix: "zimní",
       explain: "Chyták! „zima / zimní“ má měkké I.",
