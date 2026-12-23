@@ -1060,7 +1060,7 @@ function showTrainerSummary() {
 
 /* === NAČTENÍ JMÉNA Z PŘIHLÁŠENÍ === */
 window.addEventListener("DOMContentLoaded", () => {
-  const saved = sessionStorage.getItem("vydra_v_auth");
+  const saved = sessionStorage.getItem("zajic_v_auth");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
