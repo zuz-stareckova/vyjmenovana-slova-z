@@ -464,7 +464,7 @@ function renderWordMatcher(container) {
           word: "Ruzyně",
           meaning: "známá část Prahy s letištěm",
         },
-        { id: "vyzva", word: "výzva", meaning: "pobídka k nějakému úkolu" },
+        { id: "gymnazium", word: "gymnázium", meaning: "škola vyššího stupně" },
       ],
     },
     {
@@ -512,6 +512,7 @@ function renderWordMatcher(container) {
           word: "nazývat se",
           meaning: "mít jméno, jmenovat se",
         },
+        { id: "gymnazium", word: "gymnázium", meaning: "škola vyššího stupně" },
         { id: "ruzyne", word: "Ruzyně", meaning: "část Prahy, kde je letiště" },
       ],
     },
@@ -817,7 +818,7 @@ function renderForestMaze(container) {
     {
       prompt: "2. Která věta je bez chyby?",
       good: {
-        label: "Včela si při ochutnávání medu neporaní jazyk.",
+        label: "Angličtina je cizí jazyk.",
         hint: "„jazyk“ je vyjmenované slovo po Z → tvrdé Y.",
       },
       bad: {
@@ -960,7 +961,7 @@ function renderForestMaze(container) {
     {
       prompt: "15. Závěrečný krok z bludiště!",
       good: {
-        label: "Zajíc Zdeněk se nenechal přimět k unáhlené výzvě.",
+        label: "Zajíc Zdeněk má rád výzvy.",
         hint: "Slovo „výzva“ (nazývat/vyzývat) má tvrdé Ý.",
       },
       bad: {

@@ -33,34 +33,6 @@
         max-width: 95vw;
       }
 
-      .level-switch {
-        display: inline-flex;
-        gap: 4px;
-        background: #d8f3dc;
-        padding: 4px;
-        border-radius: 999px;
-        border: 1.5px solid #52b788;
-      }
-
-      .level-btn {
-        border: none;
-        border-radius: 999px;
-        padding: 5px 13px;
-        font-family: "Rubik", sans-serif;
-        font-weight: 700;
-        font-size: 0.85rem;
-        cursor: pointer;
-        background: transparent;
-        color: #1b4332;
-        transition: all 0.15s ease;
-      }
-
-      .level-btn.active {
-        background: #2d6a4f;
-        color: #ffffff;
-        box-shadow: 0 2px 8px rgba(27, 67, 50, 0.35);
-      }
-
       /* Styly tréninkové arény */
       .trainer-wrap {
         position: relative;
@@ -254,24 +226,6 @@
         <span style="font-weight: 800; color: #1b4332; font-size: 0.88rem"
           >Klikni na stanoviště na mapě:</span
         >
-        <div class="level-switch" role="group" aria-label="Volba obtížnosti">
-          <button
-            type="button"
-            class="level-btn"
-            id="lvl-easy"
-            onclick="setTrainerLevel('easy')"
-          >
-            🌿 3. třída
-          </button>
-          <button
-            type="button"
-            class="level-btn active"
-            id="lvl-standard"
-            onclick="setTrainerLevel('standard')"
-          >
-            🐰 4. třída
-          </button>
-        </div>
         <button
           type="button"
           class="btn-primary btn-small"
@@ -413,22 +367,7 @@
           <div class="arena-top">
             <div>
               <h2 id="arena-title" style="font-size: 1.35rem">Název cvičení</h2>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 8px;
-                  flex-wrap: wrap;
-                "
-              >
-                <span
-                  id="arena-level-tag"
-                  class="step-counter"
-                  style="margin: 4px 0 0"
-                  >4. třída</span
-                >
-                <div id="set-selector" class="set-selector"></div>
-              </div>
+              <div id="set-selector" class="set-selector"></div>
             </div>
             <div class="score-pills">
               <span class="pill-stat" id="stat-progress">Úkol 1 / 6</span>

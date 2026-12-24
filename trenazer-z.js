@@ -10,7 +10,6 @@ const GOOGLE_SHEET_URL =
 const trainerState = {
   playerName: "Poutník",
   classCode: "",
-  level: "standard", // "easy" (3. třída) | "standard" (4. třída)
   discipline: "garden",
   setIdx: 0,
   completed: {},
@@ -98,7 +97,6 @@ function syncTrainerProgress(isFinished = false) {
   };
   const stNum = stationNumMap[trainerState.discipline];
   const mBySt = stNum ? { [stNum]: mistakesCount } : {};
-  const lvlLabel = trainerState.level === "easy" ? "3. třída" : "4. třída";
   const discTitle =
     DISCIPLINE_META[trainerState.discipline]?.title || "Trenažér po Z";
   const mistakesText = trainerState.mistakeDetails.length
@@ -121,7 +119,7 @@ function syncTrainerProgress(isFinished = false) {
       mistakesByStation: mBySt,
       mistakeDetails: `${discTitle} – Sada ${trainerState.setIdx + 1} (${trainerState.correct}/${answeredCount})${mistakesText}`,
       hintsSummary: "0×",
-      modeLabel: `Trenažér po Z (${lvlLabel})`,
+      modeLabel: "Trenažér po Z",
     }),
   }).catch(() => {});
 }
@@ -129,16 +127,14 @@ function syncTrainerProgress(isFinished = false) {
 /* === BANKA ÚLOH PRO VYJMENOVANÁ SLOVA PO Z === */
 const BANK = {
   garden: [
-    // Sada 1 (3. třída)
+    // Sada 1
     {
-      level: "easy",
       sentence: "Vlak dorazí do stanice ___ ráno.",
       options: ["brzy", "brzi"],
       correct: "brzy",
       explain: "„brzy“ je vyjmenované slovo po Z → tvrdé Y.",
     },
     {
-      level: "standard",
       sentence: "V obchodě jsme koupili přesně jeden ___ jablek.",
       options: ["kilogram", "kylogram"],
       correct: "kilogram",
@@ -146,158 +142,136 @@ const BANK = {
         "Slovo „kilogram“ je přejaté slovo a po tvrdé souhlásce K se v něm píše měkké I.",
     },
     {
-      level: "easy",
       sentence: "Jak se bude ___ naše nová škola.",
       options: ["nazývat", "nazívat"],
       correct: "nazývat",
       explain: "„nazývat se“ je vyjmenované slovo po Z → tvrdé Ý.",
     },
     {
-      level: "easy",
       sentence: "Letiště v Praze se dříve nazývalo ___.",
       options: ["Ruzyně", "Ruzině"],
       correct: "Ruzyně",
       explain: "„Ruzyně“ je vyjmenované slovo po Z → tvrdé Y.",
     },
     {
-      level: "easy",
       sentence: "Děti rády pijí sladkou malinovou ___.",
       options: ["limonádu", "lymonádu"],
       correct: "limonádu",
       explain: "Není to vyjmenované slovo, měkké I.",
     },
     {
-      level: "standard",
       sentence: "Na posteli leželo moje oblíbené pruhované ___.",
       options: ["pyžamo", "pižamo"],
       correct: "pyžamo",
       explain: "Ve slově „pyžamo“ píšeme po P vždy tvrdé Y.",
     },
-    // Sada 2 (3. třída – chytáky)
+    // Sada 2
     {
-      level: "easy",
       sentence: "Po dlouhém dni jsem začal hlasitě ___.",
       options: ["zívat", "zývat"],
       correct: "zívat",
       explain: "Chyták! „zívat“ (únavou) má měkké Í.",
     },
     {
-      level: "easy",
       sentence: "Jak se ___ tato rostlina.",
       options: ["nazívá", "nazývá"],
       correct: "nazývá",
       explain: "Správně je „nazývá“.",
     },
     {
-      level: "easy",
       sentence: "Na podzim se brzy stmívá, je už ___.",
       options: ["zima", "zyma"],
       correct: "zima",
       explain: "Chyták! „zima“ není vyjmenované slovo → měkké I.",
     },
     {
-      level: "easy",
       sentence: "V pondělí ráno pojedu na výlet do ___.",
       options: ["ciziny", "cyziny"],
       correct: "ciziny",
       explain: "Chyták! „cizina“ má měkké I.",
     },
     {
-      level: "easy",
       sentence: "Na podzim jsme potkali v Praze mnoho ___.",
       options: ["cizinců", "cyzinců"],
       correct: "cizinců",
       explain: "Chyták! „cizinec“ má měkké I.",
     },
     {
-      level: "standard",
       sentence: "Ráno byla zima, tak jsem si vzal teplou ___.",
       options: ["mikinu", "mykinu"],
       correct: "mikinu",
       explain:
         "Po měkké/obojaké souhlásce M ve slově „mikina“ se píše měkké I (nepatří mezi vyjmenovaná slova po M).",
     },
-    // Sada 3 (4. třída)
+    // Sada 3
     {
-      level: "standard",
       sentence: "Máš rád ___ filmy o zvířatech?",
       options: ["cizojazyčné", "cizojazičné"],
       correct: "cizojazyčné",
       explain: "Slovo „cizojazyčný“ je příbuzné ke slovu JAZYK → tvrdé Y.",
     },
     {
-      level: "standard",
       sentence: "Tento hrad se dříve ___ jinak.",
       options: ["nazýval", "nazíval"],
       correct: "nazýval",
       explain: "„nazývat se“ je vyjmenované slovo po Z → tvrdé Ý.",
     },
     {
-      level: "standard",
       sentence: "Učím se mluvit cizím ___.",
       options: ["jazykem", "jazikem"],
       correct: "jazykem",
       explain: "Příbuzné ke slovu JAZYK → tvrdé Y.",
     },
     {
-      level: "standard",
       sentence: "Děti v divadle se začaly nudit a ___.",
       options: ["zívat", "zývat"],
       correct: "zívat",
       explain: "Chyták! „zívat“ (únavou) má měkké Í.",
     },
     {
-      level: "standard",
       sentence: "Tatínek se vrátil domů opravdu ___.",
       options: ["brzy", "brzi"],
       correct: "brzy",
       explain: "„brzy“ je vyjmenované slovo po Z → tvrdé Y.",
     },
     {
-      level: "standard",
       sentence: "Sestra chodí dvakrát týdně cvičit moderní ___.",
       options: ["gymnastiku", "gimnastiku"],
       correct: "gymnastiku",
       explain: "Slovo „gymnastika“ je přejaté slovo a píše se s tvrdým Y po G.",
     },
-    // Sada 4 (4. třída)
+    // Sada 4
     {
-      level: "standard",
       sentence: "Zítra si sbalíme věci a pojedeme ___.",
       options: ["zítra", "zýtra"],
       correct: "zítra",
       explain: "Chyták! „zítra“ má měkké Í.",
     },
     {
-      level: "standard",
       sentence: "V okně seděl malý zelený ___.",
       options: ["bazilišek", "bazylišek"],
       correct: "bazilišek",
       explain: "Chyták! „bazilišek“ má měkké I.",
     },
     {
-      level: "standard",
       sentence: "Na školní zahradě vyrostla voňavá ___.",
       options: ["bazalka", "bazylka"],
       correct: "bazalka",
       explain: "Správně je „bazalka“.",
     },
     {
-      level: "standard",
       sentence: "Mluvíš plynně dvěma cizími ___?",
       options: ["jazyky", "jaziky"],
       correct: "jazyky",
       explain: "Příbuzné ke slovu JAZYK → tvrdé Y.",
     },
     {
-      level: "standard",
       sentence: "V sobotu večer jsme vyrazili s rodinou do ___.",
       options: ["kina", "kyna"],
       correct: "kina",
       explain: "Slovo „kino“ je přejaté a píše se s měkkým I.",
     },
     {
-      level: "standard",
       sentence: "V muzeu jsme se dozvěděli hodně o ___ našeho města.",
       options: ["historii", "hystorii"],
       correct: "historii",
@@ -309,42 +283,36 @@ const BANK = {
   pantry: [
     // Sada 1
     {
-      level: "easy",
       word: "jazykový",
       options: ["JAZYK", "BRZY", "NAZÝVAT", "🚫 Chyták (I/Í)"],
       correct: "JAZYK",
       explain: "„jazykový“ patří ke slovu JAZYK.",
     },
     {
-      level: "easy",
       word: "brzký",
       options: ["BRZY", "JAZYK", "RUZYNĚ", "🚫 Chyták (I/Í)"],
       correct: "BRZY",
       explain: "„brzký“ patří ke slovu BRZY.",
     },
     {
-      level: "easy",
       word: "zívat (únavou)",
       options: ["NAZÝVAT", "BRZY", "JAZYK", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
       explain: "Chyták! „zívat“ (únavou) má měkké Í.",
     },
     {
-      level: "easy",
       word: "vyzývat",
       options: ["NAZÝVAT", "JAZYK", "BRZY", "🚫 Chyták (I/Í)"],
       correct: "NAZÝVAT",
       explain: "„vyzývat“ patří ke slovu NAZÝVAT.",
     },
     {
-      level: "easy",
       word: "zima",
       options: ["BRZY", "RUZYNĚ", "NAZÝVAT", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
       explain: "Chyták! „zima“ má měkké I.",
     },
     {
-      level: "easy",
       word: "ruzyňský",
       options: ["RUZYNĚ", "JAZYK", "BRZY", "🚫 Chyták (I/Í)"],
       correct: "RUZYNĚ",
@@ -352,42 +320,36 @@ const BANK = {
     },
     // Sada 2
     {
-      level: "standard",
       word: "ozývat se",
       options: ["NAZÝVAT", "JAZYK", "BRZY", "🚫 Chyták (I/Í)"],
       correct: "NAZÝVAT",
       explain: "„ozývat se“ patří ke slovu NAZÝVAT.",
     },
     {
-      level: "standard",
       word: "cizí",
       options: ["JAZYK", "BRZY", "RUZYNĚ", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
       explain: "Chyták! „cizí“ má měkké I.",
     },
     {
-      level: "standard",
       word: "jazýček",
       options: ["JAZYK", "NAZÝVAT", "BRZY", "🚫 Chyták (I/Í)"],
       correct: "JAZYK",
       explain: "„jazýček“ patří ke slovu JAZYK.",
     },
     {
-      level: "standard",
       word: "zítra",
       options: ["BRZY", "NAZÝVAT", "RUZYNĚ", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
       explain: "Chyták! „zítra“ má měkké Í.",
     },
     {
-      level: "standard",
       word: "cizojazyčný",
       options: ["JAZYK", "BRZY", "NAZÝVAT", "🚫 Chyták (I/Í)"],
       correct: "JAZYK",
       explain: "„cizojazyčný“ obsahuje kořen JAZYK.",
     },
     {
-      level: "standard",
       word: "podzim",
       options: ["BRZY", "JAZYK", "RUZYNĚ", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
@@ -398,38 +360,32 @@ const BANK = {
   maze: [
     // Sada 1
     {
-      level: "easy",
-      good: "Děti se učily správně vyslovovat mateřský jazyk.",
+      good: "Čeština je náš mateřský jazyk.",
       bad: "Našemu psovi koukal z tlamy růžový jazik.",
       explain: "„jazyk“ je vyjmenované slovo po Z → tvrdé Y.",
     },
     {
-      level: "easy",
       good: "Zítra musíme vstávat velmi brzy ráno.",
       bad: "V neděli jsme se vrátili domů brzi.",
       explain: "„brzy“ je vyjmenované slovo po Z → tvrdé Y.",
     },
     {
-      level: "easy",
       good: "Ve škole jsme dnes psali krátký diktát.",
       bad: "Na konci hodiny nás čekal těžký dyktát.",
       explain:
         "Slovo „diktát“ je přejaté slovo a po tvrdé souhlásce D se v něm píše měkké I.",
     },
     {
-      level: "easy",
-      good: "Po dlouhém dni začal bratr únavou zívat.",
+      good: "Po dlouhém dni začal bratr zívat únavou.",
       bad: "V kině jsem se nudil a začal jsem zývat.",
       explain: "Chyták! „zívat“ (únavou) má měkké Í.",
     },
     {
-      level: "easy",
       good: "Letadlo přistálo na letišti v Ruzyni.",
       bad: "Výletníci jeli autobusem přes Ruziny.",
       explain: "Správný tvar v 6. pádě je „v Ruzyni“.",
     },
     {
-      level: "easy",
       good: "Na svačinu jsem si přinesl sladké zelené kiwi.",
       bad: "V obchodě měli krásné zralé kywi.",
       explain:
@@ -437,37 +393,31 @@ const BANK = {
     },
     // Sada 2
     {
-      level: "standard",
       good: "Z lesa se začalo ozývat soví houkání.",
       bad: "V dálce se začaly ozívat první hromy.",
       explain: "„ozývat se“ patří k NAZÝVAT → tvrdé Ý.",
     },
     {
-      level: "standard",
       good: "Děti četly cizojazyčnou knížku o zvířatech.",
-      bad: "Bráška se učí nové cizojazičné slovíčko.",
+      bad: "Můj tát čte cizojazičné knihy.",
       explain: "„cizojazyčný“ je příbuzné ke slovu JAZYK → tvrdé Y.",
     },
     {
-      level: "standard",
       good: "Cizinec se nás slušně zeptal na cestu.",
       bad: "V obchodě jsme potkali veselého cyzince.",
       explain: "Chyták! „cizinec“ má měkké I.",
     },
     {
-      level: "standard",
       good: "Náš učitel má v hodinách jasný systém.",
       bad: "V knihovně zavedli nový sistém půjčování.",
       explain: "Slovo „systém“ je přejaté a po S se v něm píše tvrdé Y.",
     },
     {
-      level: "standard",
       good: "Zítra ráno se všichni vydáme na výlet.",
       bad: "Zýtra budeme psát krátký diktát.",
       explain: "Chyták! „zítra“ má měkké Í.",
     },
     {
-      level: "standard",
       good: "Na podzim padá ze stromů barevné listí.",
       bad: "Letošní podzym byl plný sluníčka.",
       explain: "Chyták! „podzim“ má měkké I.",
@@ -477,92 +427,259 @@ const BANK = {
   scroll: [
     // Sada 1
     {
-      level: "easy",
       tokens: ["Ráno", "vstaneme", "velmi", "brzi."],
       errIdx: 3,
       fix: "brzy.",
       explain: "„brzy“ je vyjmenované slovo po Z.",
     },
     {
-      level: "easy",
       tokens: ["Učím", "se", "český", "jazik."],
       errIdx: 3,
       fix: "jazyk.",
       explain: "„jazyk“ má tvrdé Y.",
     },
     {
-      level: "easy",
       tokens: ["Tato", "vesnice", "se", "nazívá", "Lhota."],
       errIdx: 3,
       fix: "nazývá",
       explain: "„nazývat se“ má tvrdé Ý.",
     },
     {
-      level: "easy",
       tokens: ["Začal", "jsem", "únavou", "zývat."],
       errIdx: 3,
       fix: "zívat.",
       explain: "Chyták! „zívat“ (únavou) má měkké Í.",
     },
     {
-      level: "easy",
       tokens: ["Na", "horách", "je", "zymní", "počasí."],
       errIdx: 3,
       fix: "zimní",
       explain: "Chyták! „zima / zimní“ má měkké I.",
     },
     {
-      level: "easy",
       tokens: ["Z", "lesa", "se", "ozívá", "zvuk."],
       errIdx: 3,
       fix: "ozývá",
       explain: "„ozývat se“ má tvrdé Ý.",
+    },
+    // Sada 2
+    {
+      tokens: ["Náš", "dědeček", "bydlí", "v", "Ruzini."],
+      errIdx: 4,
+      fix: "Ruzyni.",
+      explain: "„Ruzyně“ je vyjmenované slovo po Z → tvrdé Y.",
+    },
+    {
+      tokens: ["Na", "louce", "rostly", "čerstvé", "rybýzy."],
+      errIdx: 4,
+      fix: "rybízy.",
+      explain: "Chyták! „rybíz“ není vyjmenované slovo → měkké Í.",
+    },
+    {
+      tokens: ["Po", "cestě", "jel", "rychlý", "ciklista."],
+      errIdx: 4,
+      fix: "cyklista.",
+      explain: "Slovo „cyklista“ je přejaté a po C se píše tvrdé Y.",
+    },
+    {
+      tokens: ["Soused", "je", "z", "cyzí", "země."],
+      errIdx: 3,
+      fix: "cizí",
+      explain: "Po měkké souhlásce C se píše měkké I.",
+    },
+    {
+      tokens: ["V", "domě", "se", "rozléhalo", "zívání."],
+      errIdx: 4,
+      fix: "ozývání.",
+      explain: "„ozývat se / ozývání“ je příbuzné k NAZÝVAT → tvrdé Ý.",
+    },
+    {
+      tokens: ["V", "zymě", "nejíme", "zmrzlinu."],
+      errIdx: 1,
+      fix: "zimě",
+      explain: "Zima není vyjmenované slovo.",
+    },
+    // Sada 3
+    {
+      tokens: ["V", "sobotu", "půjdeme", "do", "kyna."],
+      errIdx: 4,
+      fix: "kina.",
+      explain: "Slovo „kino“ je přejaté a píše se s měkkým I.",
+    },
+    {
+      tokens: ["Na", "noc", "si", "obléknu", "pižamo."],
+      errIdx: 4,
+      fix: "pyžamo.",
+      explain: "Slovo „pyžamo“ je přejaté a po P má tvrdé Y.",
+    },
+    {
+      tokens: ["Sestra", "chodí", "cvičit", "gimnastiku."],
+      errIdx: 3,
+      fix: "gymnastiku.",
+      explain: "Slovo „gymnastika“ je přejaté a po G má tvrdé Y.",
+    },
+    {
+      tokens: ["K", "svačině", "mám", "zelené", "kywi."],
+      errIdx: 4,
+      fix: "kiwi.",
+      explain: "Slovo „kiwi“ je přejaté a po K má měkké I.",
+    },
+    {
+      tokens: ["Ptáček", "u", "nás", "našel", "azil."],
+      errIdx: 4,
+      fix: "azyl.",
+      explain: "Slovo „azyl“ je přejaté a po Z se píše tvrdé Y.",
+    },
+    {
+      tokens: ["Ve", "škole", "máme", "hodinu", "fiziky."],
+      errIdx: 4,
+      fix: "fyziky.",
+      explain: "Slovo „fyzika“ je přejaté a po F se píše tvrdé Y.",
+    },
+    // Sada 4
+    {
+      tokens: ["V", "zoo", "jsme", "viděli", "velkého", "tigra."],
+      errIdx: 5,
+      fix: "tygra.",
+      explain: "Slovo „tygr“ je přejaté a po T se píše tvrdé Y.",
+    },
+    {
+      tokens: ["Na", "výletě", "jsme", "navštívili", "starou", "piramidu."],
+      errIdx: 5,
+      fix: "pyramidu.",
+      explain: "Slovo „pyramida“ je přejaté a po P se píše tvrdé Y.",
+    },
+    {
+      tokens: ["Ve", "škole", "jsme", "měli", "nový", "sistém", "hodnocení."],
+      errIdx: 5,
+      fix: "systém",
+      explain: "Slovo „systém“ je přejaté a po S se píše tvrdé Y.",
+    },
+    {
+      tokens: ["Cestující", "ukázal", "revizorovi", "jýzdenku."],
+      errIdx: 3,
+      fix: "jízdenku.",
+      explain: "„jízdenka“ není vyjmenované slovo po Z → měkké Í.",
+    },
+    {
+      tokens: ["Pan", "ředitel", "nám", "předal", "vyzitku."],
+      errIdx: 4,
+      fix: "vizitku.",
+      explain: "Slovo „vizitka“ je přejaté a píše se v něm měkké I.",
+    },
+    {
+      tokens: ["Brankář", "měl", "v", "brance", "dobrou", "pozyci."],
+      errIdx: 5,
+      fix: "pozici.",
+      explain: "Slovo „pozice“ je přejaté a píše se s měkkým I.",
     },
   ],
 
   vault: [
     // Sada 1
     {
-      level: "easy",
       question: "Opak slova pozdě:",
       options: ["brzy", "brzi", "zívat"],
       correct: "brzy",
       explain: "„brzy“ je vyjmenované slovo po Z.",
     },
     {
-      level: "easy",
       question: "Část těla v ústech, kterou mluvíme:",
       options: ["jazyk", "jazik", "podzim"],
       correct: "jazyk",
       explain: "„jazyk“ je vyjmenované slovo po Z.",
     },
     {
-      level: "easy",
       question: "Jmenovat se nějak (jiným slovem):",
       options: ["nazývat se", "nazívat se", "zívat"],
       correct: "nazývat se",
       explain: "„nazývat se“ má tvrdé Ý.",
     },
     {
-      level: "easy",
       question: "Městská část Prahy, kde je velké letiště:",
       options: ["Ruzyně", "Ruzině", "Zima"],
       correct: "Ruzyně",
       explain: "„Ruzyně“ je vyjmenované slovo po Z.",
     },
     {
-      level: "easy",
       question: "Otevírat ústa, když se nám chce spát:",
       options: ["zívat", "zývat", "ozývat"],
       correct: "zívat",
       explain: "Chyták! „zívat“ má měkké Í.",
     },
     {
-      level: "easy",
       question: "Roční období, kdy padá sníh:",
       options: ["zima", "zyma", "brzy"],
       correct: "zima",
       explain: "Chyták! „zima“ má měkké I.",
+    },
+    // Sada 2
+    {
+      question: "Dávat o sobě vědět hlasem nebo zvukem:",
+      options: ["ozývat se", "ozívat se", "zívat"],
+      correct: "ozývat se",
+      explain: "„ozývat se“ je příbuzné ke slovu NAZÝVAT → tvrdé Ý.",
+    },
+    {
+      question: "Kyselé červené nebo černé bobule z keře na zahradě:",
+      options: ["rybíz", "rybýz", "azyl"],
+      correct: "rybíz",
+      explain: "Chyták! „rybíz“ není vyjmenované slovo → měkké Í.",
+    },
+    {
+      question: "Doklad, který si koupíš před jízdou vlakem nebo autobusem:",
+      options: ["jízdenka", "jýzdenka", "jazyk"],
+      correct: "jízdenka",
+      explain: "„jízdenka“ nepatří mezi vyjmenovaná slova po Z → měkké Í.",
+    },
+    {
+      question: "Člověk, který nepochází z naší země (jiným slovem cizí):",
+      options: ["cizinec", "cyzinec", "vizitka"],
+      correct: "cizinec",
+      explain: "Po měkké souhlásce C se píše měkké I.",
+    },
+    {
+      question: "Pobízet někoho nebo vyzvat ho třeba k soutěži:",
+      options: ["vyzývat", "vyzívat", "zívat"],
+      correct: "vyzývat",
+      explain: "„vyzývat“ je příbuzné ke slovu NAZÝVAT → tvrdé Ý.",
+    },
+    {
+      question: "Zastaralé slovo pro malou světničku nebo místnost:",
+      options: ["jizba", "jyzba", "jazyk"],
+      correct: "jizba",
+      explain: "„jizba“ není vyjmenované slovo po Z → měkké I.",
+    },
+    // Sada 3
+    {
+      question: "Oblečení, které si oblékáme na spaní:",
+      options: ["pyžamo", "pižamo", "gymnastika"],
+      correct: "pyžamo",
+      explain: "Slovo „pyžamo“ je přejaté a po P se píše tvrdé Y.",
+    },
+    {
+      question: "Místo, kam chodíme koukat na filmy na velkém plátně:",
+      options: ["kino", "kyno", "kiwi"],
+      correct: "kino",
+      explain: "Slovo „kino“ je přejaté a píše se s měkkým I.",
+    },
+    {
+      question: "Sportovní cvičení na žíněnkách, kruzích nebo kladině:",
+      options: ["gymnastika", "gimnastika", "fyzika"],
+      correct: "gymnastika",
+      explain: "Slovo „gymnastika“ je přejaté a po G má tvrdé Y.",
+    },
+    {
+      question: "Malý ovocný plod s hnědou slupkou a zelenou dužinou:",
+      options: ["kiwi", "kywi", "kino"],
+      correct: "kiwi",
+      explain: "Slovo „kiwi“ je přejaté a po K má měkké I.",
+    },
+    {
+      question: "Bezpečné útočiště (např. pro opuštěná zvířata):",
+      options: ["azyl", "azil", "vizitka"],
+      correct: "azyl",
+      explain: "Slovo „azyl“ je přejaté a po Z se píše tvrdé Y.",
     },
   ],
 };
@@ -603,16 +720,6 @@ function shuffle(arr) {
   return copy;
 }
 
-function setTrainerLevel(lvl) {
-  trainerState.level = lvl;
-  document
-    .getElementById("lvl-easy")
-    ?.classList.toggle("active", lvl === "easy");
-  document
-    .getElementById("lvl-standard")
-    ?.classList.toggle("active", lvl === "standard");
-}
-
 function showTrainerMenu() {
   document.getElementById("trainer-screen").classList.add("hidden");
   document.getElementById("btn-back-menu").classList.add("hidden");
@@ -630,11 +737,7 @@ function buildTaskPool(discipline, setIdx) {
       ...mapTyped("scroll", BANK.scroll),
       ...mapTyped("vault", BANK.vault),
     ];
-    const filtered =
-      trainerState.level === "easy"
-        ? all.filter((i) => i.level === "easy")
-        : all;
-    return shuffle(filtered).slice(0, 10);
+    return shuffle(all).slice(0, 10);
   }
 
   const list = mapTyped(discipline, BANK[discipline] || []);
@@ -688,14 +791,11 @@ function startDiscipline(discipline, setIdx = 0) {
   if (bgEl) bgEl.style.backgroundImage = `url('${meta.bg}')`;
 
   document.getElementById("arena-title").textContent = meta.title;
-  document.getElementById("arena-level-tag").textContent =
-    trainerState.level === "easy" ? "🌿 3. třída" : "🐰 4. třída";
 
   renderSetSelector(discipline);
   renderCurrentTask();
 
   if (GOOGLE_SHEET_URL) {
-    const lvlLabel = trainerState.level === "easy" ? "3. třída" : "4. třída";
     const setLabel = discipline === "mix" ? "" : ` – Sada ${setIdx + 1}`;
     fetch(GOOGLE_SHEET_URL, {
       method: "POST",
@@ -705,7 +805,7 @@ function startDiscipline(discipline, setIdx = 0) {
         event: "start_game",
         code: trainerState.classCode || "Volná hra",
         name: trainerState.playerName,
-        modeLabel: `Trenažér po Z – ${meta.title}${setLabel} (${lvlLabel})`,
+        modeLabel: `Trenažér po Z – ${meta.title}${setLabel}`,
       }),
     }).catch(() => {});
   }
